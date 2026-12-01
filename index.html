@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gagan CM — Portfolio</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Gagan CM — Computer Science Engineering student at PESITM Shivamogga. Aspiring software developer focused on Python, web development and hackathons." />
+  <meta name="keywords" content="Gagan CM, PESITM, software developer, computer science, Python, hackathon, Shivamogga" />
+  <meta property="og:title" content="Gagan CM — Portfolio" />
+  <meta property="og:description" content="Aspiring Software Developer · CSE Student at PESITM Shivamogga" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Gagan CM — Portfolio" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,300;1,400;1,500;1,700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="theme-dark">
+
+  <!-- ============================================================
+       LOADER
+  ============================================================ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-monogram">GC</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCROLL PROGRESS
+  ============================================================ -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       CUSTOM CURSOR  (desktop only)
+  ============================================================ -->
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAV
+  ============================================================ -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#hero">GC</a>
+
+    <!-- Availability indicator -->
+    <span class="nav-availability" aria-label="Open to opportunities">
+      <span class="avail-dot" aria-hidden="true"></span>
+      Available
+    </span>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#hackathons">Hackathons</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#terminal">Terminal</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <!-- Ctrl+K hint -->
+      <button id="cmdPaletteBtn" class="nav-icon-btn" aria-label="Open command palette (Ctrl K)" title="Ctrl K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <!-- Theme toggle -->
+      <button id="themeToggle" class="nav-icon-btn" aria-label="Toggle theme">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       COMMAND PALETTE  (Ctrl+K)
+  ============================================================ -->
+  <div id="cmdPalette" class="cmd-overlay" aria-modal="true" role="dialog" aria-label="Command palette" hidden>
+    <div class="cmd-box">
+      <div class="cmd-search-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="cmdInput" type="text" placeholder="Navigate to…" autocomplete="off" spellcheck="false" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul id="cmdList" class="cmd-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-left">
+      <span class="hero-label">Computer Science &amp; Engineering</span>
+      <h1 class="hero-name">Gagan<br /><span class="hero-name-last">CM</span></h1>
+      <p class="hero-title">Aspiring Software Developer</p>
+      <p class="hero-desc">
+        Computer Science and Engineering student at PESITM, Shivamogga.
+        I build real things, learn through hackathons, and care about
+        writing code that solves genuine problems.
+      </p>
+      <div class="btn-row">
+        <a href="#projects" class="btn btn-primary">View My Projects</a>
+        <a href="#contact"  class="btn btn-outline">Contact Me</a>
+        <a href="#terminal" class="btn btn-ghost">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          Terminal
+        </a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://github.com/gagancm2006-collab" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub
+        </a>
+        <a href="https://linkedin.com/in/gagan-cm-7354943ba" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="mailto:gagancm2006@gmail.com" class="social-link" aria-label="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="portrait-wrap">
+        <div class="portrait-glow" aria-hidden="true"></div>
+        <img src="assets/gagan-portrait.png" alt="Gagan CM" class="portrait-img" />
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-label">01 — About</span>
+      <h2 class="section-title">Who I Am</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I am a Computer Science and Engineering student at
+          <strong>PES Institute of Technology and Management (PESITM), Shivamogga</strong>,
+          affiliated with Visvesvaraya Technological University (VTU),
+          with an expected graduation in 2029.
+        </p>
+        <p>
+          My primary interest is Python. I am actively building a foundation
+          across multiple languages and frameworks, and I enjoy collaborative
+          problem-solving — particularly in hackathon environments where
+          real solutions must be prototyped under pressure.
+        </p>
+        <p>
+          I am interested in software development, open-source contribution,
+          and learning how technology can be applied to real-world problems.
+          I believe the best code is code that solves a real problem for a
+          real person.
+        </p>
+        <div class="about-meta">
+          <div class="meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Bhadravathi, Karnataka, India
+          </div>
+          <div class="meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            B.E. Computer Science &amp; Engineering
+          </div>
+          <div class="meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Open to internships &amp; collaborations
+          </div>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3 class="about-card-title">At a Glance</h3>
+        <ul class="facts-list">
+          <li><span class="fact-dot"></span><span>PESITM Shivamogga · VTU · 2029</span></li>
+          <li><span class="fact-dot"></span><span>Primary language: Python</span></li>
+          <li><span class="fact-dot"></span><span>Hackathon participant (college-level)</span></li>
+          <li><span class="fact-dot"></span><span>Former Class Representative</span></li>
+          <li><span class="fact-dot"></span><span>Bhadravathi, Karnataka, India</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EDUCATION
+  ============================================================ -->
+  <section id="education">
+    <div class="section-header">
+      <span class="section-label">02 — Education</span>
+      <h2 class="section-title">Academic Background</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <div class="timeline-top">
+            <h3>Bachelor of Engineering — Computer Science &amp; Engineering</h3>
+            <span class="timeline-badge">2025 – 2029</span>
+          </div>
+          <p class="timeline-institute">PES Institute of Technology and Management (PESITM), Shivamogga</p>
+          <p class="timeline-univ">Visvesvaraya Technological University (VTU)</p>
+          <div class="tag-row" style="margin-top:.85rem">
+            <span class="tag">Python</span>
+            <span class="tag">Data Structures</span>
+            <span class="tag">Web Development</span>
+            <span class="tag">Databases</span>
+          </div>
+        </div>
+      </div>
+      <!-- Add earlier education here -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SKILLS
+  ============================================================ -->
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-label">03 — Skills</span>
+      <h2 class="section-title">Technical Skills</h2>
+    </div>
+    <div class="skills-grid">
+
+      <!-- PROGRAMMING -->
+      <div class="skill-category">
+        <h3 class="skill-cat-title">Programming</h3>
+        <div class="skill-items">
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- Python -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#3572A5" d="M63.9 0C44.2 0 45.4 8.5 45.4 8.5l.1 8.8h18.9v2.6H28.7S16 18.4 16 38.4s11 19.3 11 19.3h6.6v-9.3s-.4-11 10.9-11h18.8s10.5.2 10.5-10.1V10.6S75.5 0 63.9 0zM54.2 6.1c1.9 0 3.4 1.5 3.4 3.4s-1.5 3.4-3.4 3.4-3.4-1.5-3.4-3.4 1.5-3.4 3.4-3.4z"/><path fill="#FFD43B" d="M64.1 128c19.7 0 18.5-8.5 18.5-8.5l-.1-8.8H63.6v-2.6h35.7s12.7 1.5 12.7-18.5-11-19.3-11-19.3h-6.6v9.3s.4 11-10.9 11H64.7s-10.5-.2-10.5 10.1v17.7S51.5 128 64.1 128zm9.7-6.1c-1.9 0-3.4-1.5-3.4-3.4s1.5-3.4 3.4-3.4 3.4 1.5 3.4 3.4-1.5 3.4-3.4 3.4z"/></svg>
+            </div>
+            <span class="skill-name">Python</span>
+            <span class="skill-level">Beginner</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- C -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#555" d="M64 4L8 36v56l56 32 56-32V36L64 4zm0 10l46 26.3V88L64 114 18 88V40.3L64 14z"/><text x="64" y="78" text-anchor="middle" font-size="44" font-weight="700" font-family="Arial" fill="#A8B9CC">C</text></svg>
+            </div>
+            <span class="skill-name">C</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- C++ -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#00599C" d="M64 4L8 36v56l56 32 56-32V36L64 4zm0 10l46 26.3V88L64 114 18 88V40.3L64 14z"/><text x="50" y="80" font-size="36" font-weight="700" font-family="Arial" fill="#fff">C++</text></svg>
+            </div>
+            <span class="skill-name">C++</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- Java -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#EA2D2E" d="M47.6 98.4s-4.2 2.4 3 3.2c8.6 1 13 .9 22.5-.9 0 0 2.5 1.6 6 2.9-21.3 9.1-48.2-.5-31.5-5.2z"/><path fill="#EA2D2E" d="M44.6 84.2s-4.7 3.5 2.5 4.2c9.3 1 16.6 1 29.2-1.4 0 0 1.7 1.8 4.5 2.7-25.9 7.6-54.7.6-36.2-5.5z"/><path fill="#EA2D2E" d="M76.4 60.5c5.3 6.1-1.4 11.5-1.4 11.5s13.4-6.9 7.2-15.5c-5.7-8-10.1-12 13.7-25.7 0 0-37.5 9.4-19.5 29.7z"/><path fill="#EA2D2E" d="M105.5 108.4s3.1 2.6-3.4 4.6c-12.4 3.7-51.6 4.9-62.5.1-3.9-1.7 3.4-4 5.7-4.5 2.4-.5 3.7-.4 3.7-.4-4.3-3-27.5 5.9-11.8 8.4 42.8 6.9 78-3.1 68.3-8.2z"/><path fill="#EA2D2E" d="M49.5 70.5s-19.8 4.7-7 6.4c5.4.7 16.1.6 26.1-.3 8.2-.7 16.4-2.2 16.4-2.2s-2.9 1.2-5 2.6c-20.1 5.3-59 2.8-47.8-2.5 9.5-4.5 17.3-4 17.3-4z"/><path fill="#EA2D2E" d="M93.4 90.9c20.5-10.6 11-20.9 4.4-19.5-1.6.3-2.4.6-2.4.6s.6-1 1.8-1.4c13.4-4.7 23.7 13.9-4.2 21.3 0 0 .3-.2.4-1z"/><path fill="#EA2D2E" d="M80.1 0s11.3 11.3-10.7 28.7c-17.6 13.9-4 21.9 0 31-10.3-9.3-17.9-17.5-12.8-25.1C64.3 23.3 85.7 17.7 80.1 0z"/><path fill="#EA2D2E" d="M51.8 128c19.7 1 49.9-.5 50.6-7.5 0 0-1.4 3.5-16.3 6.3-16.8 3.1-37.5 2.8-49.8.8 0 0 2.5 2.1 15.5.4z"/></svg>
+            </div>
+            <span class="skill-name">Java</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- JavaScript -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#F7DF1E" d="M2 2h124v124H2z"/><path fill="#323330" d="M113.8 115.4c-2-5.3-7-9.3-15.7-13.3-3.9-1.8-8.1-3.1-9.4-6.1-.5-1.7-.5-2.7.2-3.7.6-1.1 1.9-1.4 3.1-1.5 2.5-.2 5 .9 6.5 2.3l1 .6 7.1-9.3-1-.7c-3-2.2-7-3.6-11.6-3.6-4.7 0-8.9 1.6-11.5 4.3-3.2 3.2-3.9 7.5-3.1 11.2 1.5 7 7.8 10.3 14.4 13.4 2.8 1.3 5.4 2.6 6.4 4.5.4.9.4 1.8-.1 2.7-1 1.8-4.3 2.4-6.5 2.1-4.6-.8-7.4-3.6-9.3-6.9l-1-.8-8.3 7.4.8 1.1c3.4 5.1 8.5 9 16.4 10.1 1.9.3 3.8.4 5.7.4 6.4 0 11.4-2.3 14.3-6.3 2.8-3.9 3.1-8.5 1.6-12z"/><path fill="#323330" d="M73.6 80.2V35.8H61.2v45.1c0 7.7-3.5 10.4-9.3 10.4-2.9 0-5.4-.7-7.5-1.9l-1-.5-4.1 10.1 1 .5c3.5 1.8 7.5 2.9 12.2 2.9 11.8.1 21.1-6.5 21.1-22.2z"/></svg>
+            </div>
+            <span class="skill-name">JavaScript</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- WEB TECHNOLOGIES -->
+      <div class="skill-category">
+        <h3 class="skill-cat-title">Web Technologies</h3>
+        <div class="skill-items">
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- HTML5 -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#E44D26" d="M19.4 112L8 0h112l-11.4 112-44.6 12.4z"/><path fill="#F16529" d="M64 115.3l36-9.9 9.7-109H64z"/><path fill="#EBEBEB" d="M64 52.1H44.5l-1.4-15.3H64V21.5H27.3l.4 4.4 3.9 43.5H64zm0 37.3l-.1.1-18-4.9-1.2-13.1H29.2l2.3 25.7 32.4 9 .1-.1z"/><path fill="#fff" d="M64 52.1v15.3h17.5l-1.6 18-15.9 4.3v15.9l32.5-9 .2-2.5 3.7-41.3.4-4.7H64zm0-30.6v15.3h34.4l.3-3.3.6-7.5.3-4.5H64z"/></svg>
+            </div>
+            <span class="skill-name">HTML</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- CSS3 -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#1572B6" d="M19.4 112L8 0h112l-11.4 112-44.6 12.4z"/><path fill="#33A9DC" d="M64 115.3l36-9.9 9.7-109H64z"/><path fill="#fff" d="M64 52.1H44.1l1.4 15.3H64V52.1zm0-30.6H26.9l1.4 15.3H64V21.5zm0 61.1l-.1.1-18-4.9-1.2-13.1H29.2l2.3 25.7 32.4 9 .1-.1V82.6z"/><path fill="#EBEBEB" d="M64 52.1v15.3h17.4l-1.6 18-15.8 4.3v15.9l32.5-9 .2-2.5 3.7-41.3.4-4.7H64zm0-30.6v15.3h34.3l.3-3.3.6-7.5.3-4.5H64z"/></svg>
+            </div>
+            <span class="skill-name">CSS</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- React -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><circle cx="64" cy="64" r="11.4" fill="#61DAFB"/><path fill="none" stroke="#61DAFB" stroke-width="5.5" d="M64 29.3c18.4 0 35.6 2.6 48.6 6.8 15.6 5.1 25.4 12.6 25.4 21.4 0 9.2-10.5 17.2-27 22.4C98 84 81.6 86.5 64 86.5c-17.9 0-34.5-2.4-47.5-6.8C-.4 74.6-11 66.6-11 57.5c0-8.8 9.8-16.3 25.4-21.4C27.4 32 44.4 29.3 64 29.3z"/><path fill="none" stroke="#61DAFB" stroke-width="5.5" d="M46.9 46.4c9.2-15.9 20-29 29.3-37.7C87.4-1.7 97.3-4.1 105 .3c7.9 4.5 10.8 15.9 8.3 31.6-1.9 12.2-7 25.9-13.9 39-7 13.4-15.1 25.4-23 34.3C65.9 118.2 55.3 124 47.6 124c-7.9 0-18.6-6.1-23.1-17.3C20.3 94 23.4 79.8 32 64.7c2.3-4 4.9-8 7.6-11.8"/><path fill="none" stroke="#61DAFB" stroke-width="5.5" d="M46.9 68.6C37.7 52.7 32 37.4 30.3 24.3 28.5 9.8 32-1.3 39.7-5.7c7.9-4.5 19.4-1.3 31.4 9.4C80.1 12.4 89.5 25 97.6 39.6c8.2 14.9 14.5 29.9 17.2 42.8 3 14.4.5 25.9-7.3 30.3-7.6 4.3-19.3 1.2-31.9-9.9-4.1-3.6-8.2-7.9-12-12.7"/></svg>
+            </div>
+            <span class="skill-name">React.js</span>
+            <span class="skill-level">Basic</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- Node.js -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#83CD29" d="M112.8 93.6l-44.9 25.7c-2.5 1.4-5.5 1.4-8 0L15.2 93.6C12.6 92.1 11 89.4 11 86.5V37.5c0-2.9 1.6-5.6 4.2-7.1l44.9-25.7c2.5-1.4 5.5-1.4 8 0l44.9 25.7c2.5 1.5 4.2 4.2 4.2 7.1v48.9c-.2 3-1.9 5.7-4.4 7.2z"/><path fill="#404137" d="M112.8 93.6l-44.9 25.7c-2.5 1.4-5.5 1.4-8 0l-.6-.3 44-25.2c2.5-1.5 4.2-4.2 4.2-7.1V37.5c0-.7-.1-1.4-.3-2.1l1 .6c2.5 1.5 4.2 4.2 4.2 7.1v48.9c-.2 2.9-1.9 5.6-4.6 7.1v.5z"/><path fill="#fff" d="M64.4 32c0-1.1.9-2 2-2s2 .9 2 2v35.4c0 .6-.4 1.2-1 1.5-1.8.9-3.9-.3-3.9-2.3L64.4 32zm0 0"/><path fill="#fff" d="M93.6 48.3c.9-.6 2.1-.3 2.7.6.6 1 .3 2.2-.7 2.8L66.5 68.4c-.5.3-1.2.4-1.8.1-1.9-.8-2.4-3.2-.9-4.6L93.6 48.3zm0 0"/></svg>
+            </div>
+            <span class="skill-name">Node.js</span>
+            <span class="skill-level">Basic</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DATABASES -->
+      <div class="skill-category">
+        <h3 class="skill-cat-title">Databases</h3>
+        <div class="skill-items">
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- MySQL -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#00618A" d="M2 2h56v56H2z"/><path fill="#E48E00" d="M70 2h56v56H70z"/><path fill="#00618A" d="M2 70h56v56H2z"/><path fill="#fff" d="M9 11.5c-.1 3.2 2.5 4.8 4.9 5.8 2 .8 3.4 1.5 3.4 2.9 0 1.6-1.9 2.4-3.6 2.4-2.1 0-4.1-.8-5.2-1.4l-.8 3.9c1.5.8 3.5 1.3 5.8 1.3 5.6 0 8.9-2.7 9-7 .1-3.3-2.5-5-5-6-2.1-.8-3.3-1.3-3.3-2.7 0-1.4 1.6-2 3.1-2 1.6 0 3.3.6 4.3 1.1l.9-3.8C21.3 5.3 19.6 5 17.4 5c-5 0-8.3 2.5-8.4 6.5zM29.9 5.5h-5l-5.2 20.9h4.6l1-4.2h5.4l1.1 4.2H36l-5.2-20.9h-.9zm-3.9 12.7l1.9-7.8 2 7.8h-3.9zm19.2 8.2h-7.4V5.5h-4.5v20.9h11.9V26.4z"/><path fill="#E48E00" d="M77.5 5.5h-4.9v14.4L65.9 5.5H61v20.9h4.7V12l7.1 14.4h4.7V5.5zm14.9 0h-5.3L82.6 18l-4.5-12.5H73l6.6 15.5-4 5.4h4.8L92.4 5.5zm7.2 0H95l-6 20.9h4.6l1-4.2h5.4l1.1 4.2h4.6L99.6 5.5zm-3.9 12.7l1.9-7.8 2 7.8h-3.9zm20.5-5.6c0-4.4-2.8-7.1-8.1-7.1h-6v20.9h4.5V21h1.5c5 0 8.1-2.7 8.1-8.4zm-4.5.3c0 2.8-1.2 4.5-4 4.5h-1.1v-8.4h1.1c2.6 0 4 1.5 4 3.9z"/><path fill="#00618A" d="M9.3 74.5H5v20.9h11.7v-4.1H9.3V74.5zm15.8 0h-5.3L15.4 87 11 74.5H6l6.5 15.5-3.9 5.4h4.8l11.7-20.4zm7.3 0h-5.1l-5.3 20.9h4.6l1-4.2h5.4l1.1 4.2H38l-5.6-20.9zm-3.9 12.7l1.9-7.8 2 7.8h-3.8zm22.1-9.1c-.6-2.4-2.2-3.6-5.1-3.6h-7.3v20.9h4.5v-8h1.9l3.4 8h5l-4-8.6c1.6-.8 2.6-2.2 2.6-4.3v-4.4zm-4.5.6c0 1.5-.7 2.5-2.4 2.5h-1v-5h1c1.5 0 2.4.8 2.4 2.5z"/></svg>
+            </div>
+            <span class="skill-name">MySQL</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- MongoDB -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#439934" d="M88 24.1c-8.7-9.7-14.6-20-16.3-28.6-.3-1.4-.5-2.8-.5-4.1 0 0-7.6 6.9-8.5 19.4-1.3 17.5 12.2 27.8 13.3 35.5.8 5.3-1.8 13.5-1.8 13.5 7.3-6.3 10.5-16.5 11.6-22.4.4-2.1 2.6-10.9 2.2-13.3z" transform="translate(0 36)"/><path fill="#45A538" d="M64.5 92.1c-.5 6.9-3.1 11-5.5 15.1-1.5 2.5-3.3 4.8-5.5 6.8l3.1 1.4s8.7-7.3 11.5-20.6c.3-1.3.5-2.5.6-3.8l-4.2 1.1z" transform="translate(0 36)"/><path fill="#46A036" d="M65.1 56.5c-.3-.2-5.6-5.3-6.3-19.9C58.1 24 65.1 16 65.3 15.6c.3.4 7.3 7.9 6.5 20.8-.8 13.3-6.4 19.9-6.7 20.1z" transform="translate(0 36)"/><ellipse cx="64" cy="94" rx="4.5" ry="4.5" fill="#46A036" transform="translate(0 36)"/></svg>
+            </div>
+            <span class="skill-name">MongoDB</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- Firebase -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#FFA000" d="M19.6 96L40 10.1c.4-1.6 2.5-2 3.5-.6L64 44.7 19.6 96z"/><path fill="#F57F17" d="M75.3 96L84 69.5 64 44.7l11.3 51.3z"/><path fill="#FFCA28" d="M19.6 96l50.9-29.8 8.8 29.8H19.6z"/><path fill="#FFA000" d="M64 44.7L84 69.5l-9.2 2.3L64 44.7z"/></svg>
+            </div>
+            <span class="skill-name">Firebase</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="skill-category">
+        <h3 class="skill-cat-title">Tools</h3>
+        <div class="skill-items">
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- Git -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#F34F29" d="M124.8 58.5L69.5 3.2a10.9 10.9 0 00-15.4 0L41 16.3l17.4 17.4a13 13 0 0116.4 16.6l16.8 16.8a13 13 0 11-7.8 7.3L67.9 58.5v41.1a13 13 0 11-10.7-.4V57.8a13 13 0 01-7-17.1L32.9 23.3 3.2 53c-4.3 4.3-4.3 11.2 0 15.5l55.3 55.3a10.9 10.9 0 0015.4 0l50.9-50.9c4.3-4.2 4.3-11.2 0-15.4z"/></svg>
+            </div>
+            <span class="skill-name">Git</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- GitHub -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#fff" d="M64 4C30.2 4 3 31.2 3 65c0 27 17.5 49.9 41.8 58 3 .6 4.1-1.3 4.1-2.9v-10.2c-16.9 3.7-20.4-8.1-20.4-8.1-2.8-7-6.8-8.8-6.8-8.8-5.5-3.8.4-3.7.4-3.7 6.1.4 9.3 6.3 9.3 6.3 5.4 9.3 14.2 6.6 17.7 5 .5-3.9 2.1-6.6 3.8-8.1-13.5-1.5-27.6-6.7-27.6-29.9 0-6.6 2.4-12 6.3-16.2-.6-1.5-2.7-7.6.6-15.9 0 0 5.1-1.6 16.8 6.3 4.9-1.3 10.1-2 15.3-2 5.2 0 10.4.7 15.3 2 11.6-7.9 16.7-6.3 16.7-6.3 3.3 8.3 1.2 14.4.6 15.9 3.9 4.2 6.3 9.6 6.3 16.2 0 23.2-14.1 28.3-27.7 29.8 2.2 1.9 4.1 5.6 4.1 11.2v16.6c0 1.6 1.1 3.5 4.2 2.9C109.5 114.8 127 91.9 127 65 127 31.2 99.8 4 64 4z"/></svg>
+            </div>
+            <span class="skill-name">GitHub</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- VS Code -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#0065A9" d="M90.8 4.8L50.4 40.3 21.1 19.5 8 26.6v74.9l13.1 7.1 29.3-20.9 40.4 35.5 21.9-10.5V15.3L90.8 4.8zm12.9 90.5l-29-21.4L64 64l10.7-9.9 29-21.4v72.6z"/><path fill="#007ACC" d="M8 26.6v74.9l13.1 7.1V19.5L8 26.6z"/><path fill="#1F9CF0" d="M74.7 64L64 73.9 21.1 101l29.3 7.1L103.7 95V33L50.4 40.3 64 54.1 74.7 64z"/></svg>
+            </div>
+            <span class="skill-name">VS Code</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- Postman -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><circle cx="64" cy="64" r="60" fill="#FF6C37"/><path fill="#fff" d="M78.3 44.8c-10.2-10.2-26.8-10.2-37.1 0s-10.2 26.8 0 37.1 26.8 10.2 37.1 0 10.3-26.9 0-37.1zm-5.4 31.7c-7.3 7.3-19.1 7.3-26.4 0S39.2 57.4 46.5 50.1 65.6 42.8 72.9 50.1s7.3 19.2 0 26.4z"/><path fill="#fff" d="M68.8 55.7L55.3 69.2c-.6.6-.6 1.5 0 2.1s1.5.6 2.1 0l13.5-13.5-2.1-2.1zm5.9 5.9l-7.6 7.6 2.1 2.1 7.6-7.6-2.1-2.1z"/></svg>
+            </div>
+            <span class="skill-name">Postman</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- AI TOOLS & APIS -->
+      <div class="skill-category">
+        <h3 class="skill-cat-title">AI Tools &amp; APIs</h3>
+        <div class="skill-items">
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- Gemini / Google -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><defs><linearGradient id="gem-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#D96570"/></linearGradient></defs><path fill="url(#gem-grad)" d="M64 8C33 8 8 33 8 64s25 56 56 56 56-25 56-56S95 8 64 8zm0 20c5.6 0 10 4.4 10 10S69.6 48 64 48s-10-4.4-10-10 4.4-10 10-10zm0 72c-14 0-26.4-7.2-33.6-18 .2-11.1 22.4-17.2 33.6-17.2s33.4 6.1 33.6 17.2C90.4 92.8 78 100 64 100z"/></svg>
+            </div>
+            <span class="skill-name">Gemini API</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon-wrap">
+              <!-- OpenAI -->
+              <svg viewBox="0 0 128 128" class="skill-icon"><path fill="#fff" d="M113.9 51.5a30.4 30.4 0 00-2.6-24.9 30.7 30.7 0 00-33-14.8A30.4 30.4 0 0055.4 4a30.7 30.7 0 00-29.3 21.3A30.4 30.4 0 006.3 42a30.7 30.7 0 003.8 36.5 30.4 30.4 0 002.6 24.9 30.7 30.7 0 0033 14.8A30.4 30.4 0 0072.6 124a30.7 30.7 0 0029.4-21.3A30.4 30.4 0 00121.7 86a30.7 30.7 0 00-7.8-34.5zM72.6 116.4a22.8 22.8 0 01-14.6-5.3l.7-.4 24.3-14a3.9 3.9 0 002-3.4V57.8l10.3 5.9v30a22.9 22.9 0 01-22.7 22.7zm-48.9-20.9a22.8 22.8 0 01-2.7-15.3l.7.4 24.3 14a3.9 3.9 0 003.9 0l29.7-17.1v11.8l-24.6 14.2a22.9 22.9 0 01-31.3-8zm-6.3-53.2a22.8 22.8 0 0111.9-10l-.1.8v28a3.9 3.9 0 002 3.4l29.7 17.1-10.3 5.9L26.9 73.3a22.9 22.9 0 01-9.5-30.9zM104 72.9L74.3 55.8l10.3-5.9 23.8 13.7a22.9 22.9 0 01-3.5 41.3v-.8V76.2a3.9 3.9 0 00-1.9-3.3zm10.2-15.4l-.7-.4-24.3-14a3.9 3.9 0 00-3.9 0L55.6 60.2V48.4l24.6-14.2a22.9 22.9 0 0134 29.3zM49.3 69l-10.3-5.9V32.3A22.9 22.9 0 0176.3 11.6l-.7.4-24.3 14a3.9 3.9 0 00-2 3.4V69zm5.6-12l13.2-7.6 13.2 7.6v15.2l-13.2 7.6-13.2-7.6V57z"/></svg>
+            </div>
+            <span class="skill-name">OpenAI API</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROJECTS
+  ============================================================ -->
+  <section id="projects">
+    <div class="section-header">
+      <span class="section-label">04 — Projects</span>
+      <h2 class="section-title">What I've Built</h2>
+    </div>
+
+    <div class="projects-grid">
+
+      <!--
+        HOW TO ADD A PROJECT:
+        Copy a project-card block.
+        Fill in: title, description, tech tags, GitHub href.
+        Add data-details="..." with an expanded description for the modal.
+        Remove card-status once the project is real.
+      -->
+
+      <div class="project-card"
+           data-title="Your First Project"
+           data-details="Replace this with a real description of what this project does, the problem it solves, what you learned, and any challenges you overcame. Keep it honest and specific."
+           data-tech="Python, HTML, CSS"
+           data-github="https://github.com/gagancm2006-collab">
+        <div class="card-top">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+          <span class="card-status">Upcoming</span>
+        </div>
+        <h3>Your First Project</h3>
+        <p>Describe what it does, the problem it solves, and what you learned. Replace this card with a real project when you're ready.</p>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://github.com/gagancm2006-collab" class="project-link" target="_blank" rel="noopener">
+            GitHub <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <button class="project-expand-btn" aria-label="View project details">Details</button>
+        </div>
+      </div>
+
+      <div class="project-card"
+           data-title="Second Project"
+           data-details="A web app, script, API integration, or anything else you've built. Add the real project name, description, and what you learned."
+           data-tech="JavaScript, Node.js"
+           data-github="https://github.com/gagancm2006-collab">
+        <div class="card-top">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082"/></svg>
+          <span class="card-status">Upcoming</span>
+        </div>
+        <h3>Second Project</h3>
+        <p>A web app, script, API integration, or anything else you've built. Add the real project name, description, and link when ready.</p>
+        <div class="tag-row">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Node.js</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://github.com/gagancm2006-collab" class="project-link" target="_blank" rel="noopener">
+            GitHub <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <button class="project-expand-btn" aria-label="View project details">Details</button>
+        </div>
+      </div>
+
+      <div class="project-card"
+           data-title="Third Project"
+           data-details="A hackathon project, React app, or Firebase-backed tool. Add details when you have them — event name, what problem you solved, your contribution."
+           data-tech="React.js, Firebase"
+           data-github="https://github.com/gagancm2006-collab">
+        <div class="card-top">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+          <span class="card-status">Upcoming</span>
+        </div>
+        <h3>Third Project</h3>
+        <p>A hackathon project, a React app, a Firebase-backed tool, or anything else. Add details when you have them.</p>
+        <div class="tag-row">
+          <span class="tag">React.js</span>
+          <span class="tag">Firebase</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://github.com/gagancm2006-collab" class="project-link" target="_blank" rel="noopener">
+            GitHub <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <button class="project-expand-btn" aria-label="View project details">Details</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="projectModal" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <p  id="modalDetails" class="modal-details"></p>
+      <div id="modalTech" class="tag-row" style="margin-top:1rem"></div>
+      <div class="modal-links" style="margin-top:1.25rem">
+        <a id="modalGithub" href="#" target="_blank" rel="noopener" class="project-link">
+          View on GitHub <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HACKATHONS
+  ============================================================ -->
+  <section id="hackathons">
+    <div class="section-header">
+      <span class="section-label">05 — Hackathons</span>
+      <h2 class="section-title">Hackathons &amp; Technical Activities</h2>
+    </div>
+    <p class="section-intro">
+      I participate in college-level hackathons to sharpen problem-solving,
+      work under pressure, and collaborate on prototypes. This section
+      grows as I compete in more events.
+    </p>
+    <div class="hackathon-list">
+      <div class="hackathon-card">
+        <div class="hack-left">
+          <div class="hack-num">01</div>
+        </div>
+        <div class="hack-body">
+          <div class="hack-top">
+            <h3>College-Level Hackathon</h3>
+            <span class="hack-badge">Participant</span>
+          </div>
+          <p class="hack-organiser">PESITM, Shivamogga — Add year here</p>
+          <p class="hack-desc">
+            Collaborated with teammates on a prototype solution. Replace this
+            with the actual event name, project name, and what you built.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Teamwork</span>
+            <span class="tag">Prototyping</span>
+          </div>
+          <!-- <a href="#" class="hack-cert-link" target="_blank" rel="noopener">View Certificate →</a> -->
+        </div>
+      </div>
+      <!-- Add more hackathon cards here -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LEADERSHIP
+  ============================================================ -->
+  <section id="leadership">
+    <div class="section-header">
+      <span class="section-label">06 — Leadership</span>
+      <h2 class="section-title">Leadership Experience</h2>
+    </div>
+    <div class="leadership-grid">
+      <div class="leadership-card">
+        <div class="lead-header">
+          <h3>Class Representative</h3>
+          <span class="lead-tag">Former</span>
+        </div>
+        <p class="lead-org">PESITM, Shivamogga</p>
+        <p class="lead-desc">
+          Served as the primary point of contact between students and faculty.
+          Communicated class-related information, coordinated logistics, and
+          helped resolve student concerns with the department.
+        </p>
+      </div>
+      <!-- Add more leadership cards here -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TERMINAL
+  ============================================================ -->
+  <section id="terminal">
+    <div class="section-header">
+      <span class="section-label">07 — Terminal</span>
+      <h2 class="section-title">Interactive Terminal</h2>
+    </div>
+    <p class="section-intro">Type <code class="inline-code">help</code> to see available commands.</p>
+    <div class="terminal-wrap">
+      <div class="terminal-titlebar" aria-hidden="true">
+        <span class="t-dot t-red"></span>
+        <span class="t-dot t-yellow"></span>
+        <span class="t-dot t-green"></span>
+        <span class="t-title">gagan@portfolio:~</span>
+      </div>
+      <div class="terminal-output" id="termOutput" aria-live="polite" aria-label="Terminal output"></div>
+      <div class="terminal-input-row">
+        <span class="t-prompt" aria-hidden="true">❯</span>
+        <input
+          id="termInput"
+          class="terminal-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Terminal input"
+          placeholder="type a command…"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GITHUB REPOS
+  ============================================================ -->
+  <section id="github-repos">
+    <div class="section-header">
+      <span class="section-label">08 — Open Source</span>
+      <h2 class="section-title">GitHub Repositories</h2>
+    </div>
+    <p class="section-intro">Public repositories from <a href="https://github.com/gagancm2006-collab" target="_blank" rel="noopener" class="inline-link">github.com/gagancm2006-collab</a>.</p>
+    <div id="reposGrid" class="repos-grid">
+      <div class="repo-loading">
+        <span class="repo-spinner"></span>
+        Fetching repositories…
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact">
+    <div class="section-header">
+      <span class="section-label">09 — Contact</span>
+      <h2 class="section-title">Get in Touch</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-text">
+        <p>
+          I am open to internship opportunities, hackathon team-ups, project
+          collaborations, and conversations about software development.
+          Reach out through any of the channels below.
+        </p>
+
+        <!-- CONTACT FORM -->
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" autocomplete="name" placeholder="Your name" required />
+            <span class="form-err" id="err-name"></span>
+          </div>
+          <div class="form-group">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" autocomplete="email" placeholder="your@email.com" required />
+            <span class="form-err" id="err-email"></span>
+          </div>
+          <div class="form-group">
+            <label for="cf-msg">Message</label>
+            <textarea id="cf-msg" name="message" rows="4" placeholder="Your message…" required minlength="10"></textarea>
+            <span class="form-err" id="err-msg"></span>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Send via Email</button>
+          <p id="form-notice" class="form-notice" hidden></p>
+        </form>
+      </div>
+
+      <div class="contact-cards">
+        <a href="mailto:gagancm2006@gmail.com" class="contact-card">
+          <div class="cc-icon cc-email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="cc-body">
+            <span class="cc-label">Email</span>
+            <span class="cc-value">gagancm2006@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:+919611378759" class="contact-card">
+          <div class="cc-icon cc-phone">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .5h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.09a16 16 0 006.93 6.93l1.54-1.14a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="cc-body">
+            <span class="cc-label">Phone</span>
+            <span class="cc-value">+91 96113 78759</span>
+          </div>
+        </a>
+        <a href="https://github.com/gagancm2006-collab" target="_blank" rel="noopener" class="contact-card">
+          <div class="cc-icon cc-github">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </div>
+          <div class="cc-body">
+            <span class="cc-label">GitHub</span>
+            <span class="cc-value">gagancm2006-collab</span>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/gagan-cm-7354943ba" target="_blank" rel="noopener" class="contact-card">
+          <div class="cc-icon cc-linkedin">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          <div class="cc-body">
+            <span class="cc-label">LinkedIn</span>
+            <span class="cc-value">gagan-cm-7354943ba</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER — Premium editorial
+  ============================================================ -->
+  <footer id="site-footer">
+
+    <!-- Animated gold divider -->
+    <div class="footer-divider" aria-hidden="true">
+      <div class="footer-divider-line"></div>
+      <div class="footer-divider-diamond"></div>
+      <div class="footer-divider-line"></div>
+    </div>
+
+    <!-- Main editorial statement -->
+    <div class="footer-statement">
+      <p class="footer-closing-label">— A closing thought —</p>
+      <h2 class="footer-closing-heading">Let's create something<br /><em>remarkable.</em></h2>
+    </div>
+
+    <!-- Name + monogram block -->
+    <div class="footer-identity">
+      <div class="footer-monogram" aria-hidden="true">GC</div>
+      <div class="footer-name-block">
+        <span class="footer-full-name">Gagan CM</span>
+        <span class="footer-credential">B.E. CSE · PESITM, Shivamogga · VTU</span>
+      </div>
+    </div>
+
+    <!-- Links row -->
+    <div class="footer-links-row">
+      <a href="mailto:gagancm2006@gmail.com" class="footer-link" aria-label="Email Gagan CM">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        gagancm2006@gmail.com
+      </a>
+      <span class="footer-link-sep" aria-hidden="true">·</span>
+      <a href="https://github.com/gagancm2006-collab" target="_blank" rel="noopener" class="footer-link" aria-label="GitHub">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        GitHub
+      </a>
+      <span class="footer-link-sep" aria-hidden="true">·</span>
+      <a href="https://linkedin.com/in/gagan-cm-7354943ba" target="_blank" rel="noopener" class="footer-link" aria-label="LinkedIn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <span class="footer-link-sep" aria-hidden="true">·</span>
+      <button id="footerBackTop" class="footer-link footer-top-btn" aria-label="Back to top">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        Back to top
+      </button>
+    </div>
+
+    <!-- Bottom strip -->
+    <div class="footer-bottom">
+      <span class="footer-copy">
+        &copy; <span id="footerYear">2025</span> Gagan CM. Crafted with care.
+      </span>
+      <span class="footer-made">
+        Press <kbd class="kbd">Ctrl K</kbd> to navigate &nbsp;·&nbsp; Konami code for a surprise
+      </span>
+    </div>
+
+  </footer>
+
+  <!-- ============================================================
+       BACK TO TOP
+  ============================================================ -->
+  <button id="backToTop" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <!-- ============================================================
+       EASTER EGG OVERLAY  (Konami code: ↑↑↓↓←→←→BA)
+  ============================================================ -->
+  <div id="easterEgg" class="easter-overlay" hidden aria-hidden="true">
+    <div class="easter-box">
+      <div class="easter-monogram">GC</div>
+      <p class="easter-msg">You found the secret.<br /><span>Welcome to the Royal Archive.</span></p>
+      <button id="easterClose" class="btn btn-outline" style="margin-top:1.5rem">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
